@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>INNOV - Brain Preloader</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #000;
+            overflow: hidden;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        /* Preloader stage */
+        .preloader-stage {
+            width: 100vw;
+            height: 100vh;
+            background: 
+                radial-gradient(ellipse at center, #1e3a8a 0%, #1e293b 40%, #0f172a 70%, #000000 100%);
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+        
+        /* Subtle ambient background */
+        .preloader-stage::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(59, 130, 246, 0.08) 0%, transparent 70%);
+            border-radius: 50%;
+            animation: ambientPulse 6s ease-in-out infinite alternate;
+        }
+        
+        @keyframes ambientPulse {
+            0% { opacity: 0.4; transform: translate(-50%, -50%) scale(0.9); }
+            100% { opacity: 0.7; transform: translate(-50%, -50%) scale(1.1); }
+        }
+        
+        /* Main logo container */
+        .logo-brain {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 2rem;
+            animation: logoEntrance 1.8s cubic-bezier(0.2, 0.5, 0.2, 1) forwards;
+            opacity: 0;
+        }
+        
+        @keyframes logoEntrance {
+            0% {
+                opacity: 0;
+                transform: scale(0.8);
+                filter: blur(8px);
+            }
+            100% {
+                opacity: 1;
+                transform: scale(1);
+                filter: blur(0px);
+            }
+        }
+        
+        /* Brain lightbulb container */
+        .brain-container {
+            position: relative;
+        }
+        
+        /* Lightbulb outline animation */
+        .brain-outline {
+            stroke-dasharray: 420;
+            stroke-dashoffset: 420;
+            animation: drawBrainOutline 2.5s cubic-bezier(0.65, 0, 0.35, 1) 0.8s forwards;
+        }
+        
+        @keyframes drawBrainOutline {
+            0% {
+                stroke-dashoffset: 420;
+                stroke-width: 3;
+                filter: drop-shadow(0 0 0px transparent);
+            }
+            100% {
+                stroke-dashoffset: 0;
+                stroke-width: 3;
+                filter: drop-shadow(0 0 12px rgba(59, 130, 246, 0.7));
+            }
+        }
+        
+        /* Base appears smoothly */
+        .brain-base {
+            opacity: 0;
+            transform: translateY(8px);
+            animation: baseReveal 0.8s ease-out 3.2s forwards;
+        }
+        
+        @keyframes baseReveal {
+            0% {
+                opacity: 0;
+                transform: translateY(8px);
+                filter: blur(2px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+                filter: blur(0px);
+            }
+        }
+        
+        /* Brain structure revelation */
+        .brain-structure {
+            opacity: 0;
+            transform: scale(0.7);
+            animation: brainStructureReveal 1.2s cubic-bezier(0.2, 0.8, 0.2, 1.2) 3.8s forwards;
+        }
+        
+        @keyframes brainStructureReveal {
+            0% {
+                opacity: 0;
+                transform: scale(0.7);
+                filter: blur(3px);
+            }
+            70% {
+                opacity: 0.9;
+                transform: scale(1.05);
+                filter: blur(1px);
+            }
+            100% {
+                opacity: 1;
+                transform: scale(1);
+                filter: blur(0px) drop-shadow(0 0 8px rgba(96, 165, 250, 0.5));
+            }
+        }
+        
+        /* Neural nodes awakening */
+        .neural-node {
+            opacity: 0;
+            transform: scale(0);
+            animation: neuralAwakening 0.7s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+        }
+        
+        .neural-node:nth-child(1) { animation-delay: 4.5s; }
+        .neural-node:nth-child(2) { animation-delay: 4.7s; }
+        .neural-node:nth-child(3) { animation-delay: 4.3s; }
+        .neural-node:nth-child(4) { animation-delay: 4.9s; }
+        
+        @keyframes neuralAwakening {
+            0% {
+                opacity: 0;
+                transform: scale(0);
+            }
+            50% {
+                opacity: 0.8;
+                transform: scale(1.3);
+                filter: drop-shadow(0 0 8px currentColor);
+            }
+            100% {
+                opacity: 1;
+                transform: scale(1);
+                filter: drop-shadow(0 0 5px currentColor);
+            }
+        }
+        
+        /* External connections flowing */
+        .external-line {
+            stroke-dasharray: 25;
+            stroke-dashoffset: 25;
+            opacity: 0;
+            animation: connectionFlow 0.9s cubic-bezier(0.4, 0.8, 0.6, 1) forwards;
+        }
+        
+        .external-line:nth-child(1) { animation-delay: 5.2s; }
+        .external-line:nth-child(2) { animation-delay: 5.4s; }
+        .external-line:nth-child(3) { animation-delay: 5.6s; }
+        .external-line:nth-child(4) { animation-delay: 5.8s; }
+        
+        @keyframes connectionFlow {
+            0% {
+                stroke-dashoffset: 25;
+                opacity: 0;
+                filter: drop-shadow(0 0 0px transparent);
+            }
+            60% {
+                stroke-dashoffset: 10;
+                opacity: 0.8;
+                filter: drop-shadow(0 0 4px currentColor);
+            }
+            100% {
+                stroke-dashoffset: 0;
+                opacity: 1;
+                filter: drop-shadow(0 0 3px currentColor);
+            }
+        }
+        
+        /* External dots illumination */
+        .external-dot {
+            opacity: 0;
+            transform: scale(0);
+            animation: dotIllumination 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+        }
+        
+        .external-dot:nth-child(1) { animation-delay: 6s; }
+        .external-dot:nth-child(2) { animation-delay: 6.1s; }
+        .external-dot:nth-child(3) { animation-delay: 6.2s; }
+        .external-dot:nth-child(4) { animation-delay: 6.3s; }
+        
+        @keyframes dotIllumination {
+            0% {
+                opacity: 0;
+                transform: scale(0);
+            }
+            60% {
+                opacity: 1;
+                transform: scale(1.2);
+                filter: drop-shadow(0 0 6px currentColor);
+            }
+            100% {
+                opacity: 1;
+                transform: scale(1);
+                filter: drop-shadow(0 0 4px currentColor);
+            }
+        }
+        
+        /* Brand text revelation */
+        .brand-text {
+            font-size: 3.5rem;
+            font-weight: 900;
+            color: white;
+            letter-spacing: 0.05em;
+            opacity: 0;
+            transform: translateY(30px);
+            animation: brandTextReveal 1.2s cubic-bezier(0.25, 0.1, 0.25, 1) 6.5s forwards;
+        }
+        
+        @keyframes brandTextReveal {
+            0% {
+                opacity: 0;
+                transform: translateY(30px);
+                filter: blur(5px);
+                text-shadow: none;
+            }
+            70% {
+                opacity: 0.9;
+                transform: translateY(10px);
+                filter: blur(2px);
+                text-shadow: 0 0 15px rgba(59, 130, 246, 0.4);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+                filter: blur(0px);
+                text-shadow: 0 0 20px rgba(59, 130, 246, 0.6), 0 0 40px rgba(96, 165, 250, 0.3);
+            }
+        }
+        
+        /* Final enhancement glow */
+        .final-enhancement {
+            animation: finalGlow 1.5s cubic-bezier(0.4, 0.2, 0.6, 0.8) 7.5s forwards;
+        }
+        
+        @keyframes finalGlow {
+            0% {
+                filter: drop-shadow(0 0 12px rgba(59, 130, 246, 0.7));
+            }
+            50% {
+                filter: drop-shadow(0 0 25px rgba(59, 130, 246, 1)) 
+                        drop-shadow(0 0 50px rgba(96, 165, 250, 0.6));
+            }
+            100% {
+                filter: drop-shadow(0 0 18px rgba(59, 130, 246, 0.8));
+            }
+        }
+        
+        /* Loading progress indicator */
+        .progress-indicator {
+            position: absolute;
+            bottom: 15%;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            opacity: 0;
+            animation: progressShow 0.8s ease-out 1s forwards;
+        }
+        
+        @keyframes progressShow {
+            0% { opacity: 0; transform: translateX(-50%) translateY(10px); }
+            100% { opacity: 1; transform: translateX(-50%) translateY(0); }
+        }
+        
+        .progress-bar {
+            width: 200px;
+            height: 3px;
+            background: rgba(59, 130, 246, 0.2);
+            border-radius: 2px;
+            overflow: hidden;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #3b82f6, #60a5fa, #93c5fd);
+            border-radius: 2px;
+            width: 0;
+            animation: progressFill 7s ease-out 1.5s forwards;
+        }
+        
+        @keyframes progressFill {
+            0% { width: 0%; }
+            15% { width: 20%; }
+            30% { width: 35%; }
+            50% { width: 60%; }
+            70% { width: 80%; }
+            90% { width: 95%; }
+            100% { width: 100%; }
+        }
+        
+        .progress-text {
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 0.875rem;
+            font-weight: 500;
+            min-width: 80px;
+        }
+        
+        /* Restart button */
+        .restart-control {
+            position: absolute;
+            bottom: 6%;
+            left: 50%;
+            transform: translateX(-50%);
+            opacity: 0;
+            animation: restartShow 0.6s ease-out 9s forwards;
+        }
+        
+        .restart-btn {
+            padding: 0.75rem 2rem;
+            background: rgba(59, 130, 246, 0.1);
+            border: 1px solid rgba(59, 130, 246, 0.3);
+            color: white;
+            border-radius: 2rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+        }
+        
+        .restart-btn:hover {
+            background: rgba(59, 130, 246, 0.2);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(59, 130, 246, 0.3);
+        }
+        
+        @keyframes restartShow {
+            0% { opacity: 0; transform: translateX(-50%) translateY(15px); }
+            100% { opacity: 1; transform: translateX(-50%) translateY(0); }
+        }
+        
+        /* Responsive design */
+        @media (max-width: 768px) {
+            .brand-text {
+                font-size: 2.5rem;
+            }
+            
+            svg {
+                width: 120px;
+                height: 150px;
+            }
+            
+            .progress-bar {
+                width: 150px;
+            }
+        }
+        
+        /* Performance optimization */
+        .preloader-stage * {
+            will-change: transform, opacity, filter;
+        }
+    </style>
+</head>
+<body>
+    <div class="preloader-stage">
+        <div class="logo-brain">
+            <div class="brain-container">
+                <svg width="140" height="180" viewBox="0 0 140 180" class="final-enhancement">
+                    <path d="M70 20 C50 20, 35 35, 35 55 C35 70, 42 85, 50 93 L50 120 L90 120 L90 93 C98 85, 105 70, 105 55 C105 35, 90 20, 70 20 Z" 
+                          fill="none" 
+                          stroke="#ffffff" 
+                          stroke-width="3"
+                          class="brain-outline"/>
+                    
+                    <rect x="50" y="120" width="40" height="12" fill="#ffffff" rx="2" class="brain-base"/>
+                    <rect x="52" y="132" width="36" height="8" fill="#e5e7eb" rx="1" class="brain-base"/>
+                    
+                    <g class="brain-structure">
+                        <path d="M55 50 C52 50, 50 52, 50 55 C50 58, 52 60, 55 61 C53 62, 55 64, 58 64 L82 64 C85 64, 87 62, 85 61 C88 60, 90 58, 90 55 C90 52, 88 50, 85 50 C82 50, 80 51, 70 51 C60 51, 58 50, 55 50 Z" 
+                              fill="none" 
+                              stroke="#60a5fa" 
+                              stroke-width="2"/>
+                        
+                        <circle cx="62" cy="55" r="3" fill="#60a5fa" class="neural-node"/>
+                        <circle cx="78" cy="55" r="3" fill="#60a5fa" class="neural-node"/>
+                        <circle cx="70" cy="47" r="2.5" fill="#93c5fd" class="neural-node"/>
+                        <circle cx="70" cy="63" r="2.5" fill="#93c5fd" class="neural-node"/>
+                    </g>
+                    
+                    <line x1="25" y1="55" x2="35" y2="55" stroke="#60a5fa" stroke-width="2" class="external-line"/>
+                    <line x1="25" y1="65" x2="35" y2="60" stroke="#60a5fa" stroke-width="2" class="external-line"/>
+                    <line x1="105" y1="55" x2="115" y2="55" stroke="#60a5fa" stroke-width="2" class="external-line"/>
+                    <line x1="105" y1="65" x2="115" y2="60" stroke="#60a5fa" stroke-width="2" class="external-line"/>
+                    
+                    <circle cx="20" cy="55" r="3" fill="#60a5fa" class="external-dot"/>
+                    <circle cx="20" cy="65" r="3" fill="#60a5fa" class="external-dot"/>
+                    <circle cx="120" cy="55" r="3" fill="#60a5fa" class="external-dot"/>
+                    <circle cx="120" cy="65" r="3" fill="#60a5fa" class="external-dot"/>
+                </svg>
+            </div>
+            
+            <h1 class="brand-text">INNOV</h1>
+        </div>
+        
+        <div class="progress-indicator">
+            <div class="progress-bar">
+                <div class="progress-fill"></div>
+            </div>
+            <span class="progress-text">Loading...</span>
+        </div>
+        
+        <div class="restart-control">
+            <button onclick="restartPreloader()" class="restart-btn">
+                ↻ Replay
+            </button>
+        </div>
+    </div>
+    
+    <script>
+        function restartPreloader() {
+            // Reset all animated elements
+            const elements = document.querySelectorAll(
+                '.logo-brain, .brain-outline, .brain-base, .brain-structure, .neural-node, .external-line, .external-dot, .brand-text, .final-enhancement, .progress-indicator, .progress-fill, .restart-control'
+            );
+            
+            elements.forEach(el => {
+                el.style.animation = 'none';
+                el.offsetHeight; // Force reflow
+                el.style.animation = null;
+            });
+        }
+        
+        // Simulate loading completion callback
+        setTimeout(() => {
+            console.log('Preloader sequence complete - ready to transition to main content');
+            // Here you would typically hide the preloader and show your main content
+            // document.querySelector('.preloader-stage').style.display = 'none';
+            // document.querySelector('.main-content').style.display = 'block';
+        }, 9000);
+        
+        // Performance optimization
+        window.addEventListener('load', () => {
+            document.body.style.opacity = '1';
+        });
+    </script>
+</body>
+</html>
